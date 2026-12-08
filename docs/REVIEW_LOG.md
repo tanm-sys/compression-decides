@@ -1,10 +1,10 @@
 # The Review Log
 
-This repository documents not just a measurement study but the adversarial
-review process that shaped it. Before release, the paper was put through a
+This repository documents two things: a measurement study, and the adversarial
+review process that shaped it. Before release we put the paper in front of a
 panel of five independent expert reviewers, each instructed to try to kill it.
 Two delivered verdicts of "reject." They were right about most of what they
-found, and the study is materially more honest because of it. We publish the
+found, and the study is materially more honest for it. We publish the
 record because we think it should be normal practice, and because several of
 the findings generalize beyond this paper to how detector-evasion research is
 usually evaluated.

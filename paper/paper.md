@@ -15,8 +15,8 @@ Second, a per-image attack optimized against an ensemble spanning the public fam
 defeats the public detectors it covers (evasion 0.78–1.00) at mean LPIPS 0.031
 (SSIM 0.986, PSNR 40 dB); removing one family from the ensemble leaves that family
 untouched (0.00 evasion), so within this benchmark, coverage is a necessary condition
-for transfer — though most of the headline effect is white-box access to public
-weights, not black-box magic. Third, this attack does not survive the deployment
+for transfer — though most of the headline effect comes from white-box access to public
+weights — there is no black-box magic in it. Third, this attack does not survive the deployment
 pipeline: 8-bit serialization alone already erodes it (worst-case evasion 0.78), one
 round of JPEG at quality 95 leaves 0.03, and at quality 90 nothing survives. The
 mechanism is not the obvious one: the perturbation is high-frequency dominated, but
@@ -28,8 +28,7 @@ that restores augmentation-trained detectors itself breaks pixel-forensic detect
 that never trained on compressed images. Controlled surrogate experiments decompose
 the transfer wall: same-recipe ResNet-50 surrogates transfer at 0.90 when sharing
 training data, 0.45 across generators, and undetectably (0/40, upper bound ~0.09)
-when they share only the backbone — the wall is the training recipe, not the
-architecture. A camera-noise parameterization moves the forensic detector it
+when they share only the backbone — the wall sits in the training recipe; the architecture carries almost none of it. A camera-noise parameterization moves the forensic detector it
 physically matches and nothing else — a careful negative result. No configuration we built or found
 in the literature is simultaneously imperceptible, cross-detector universal, and
 compression-surviving; we report the empirical frontier and release benchmark, code,
@@ -44,12 +43,13 @@ automated detection: classifiers trained to find the statistical residue generat
 leave behind. Social platforms, newsrooms, and legal proceedings are beginning to lean
 on these detectors, so it is worth knowing how much weight they can bear.
 
-The question is older than the current generation of detectors. Carlini and Farid showed
+Yet the question is older than the current generation of detectors. Carlini and Farid showed
 in 2020 that deepfake detectors collapse under adversarial perturbation [4], and the
 result has been replicated since [5] with roughly the same conclusion. What the literature has not
 settled is the attacker's actual problem in 2026. That attacker does not know which
 detector will inspect the image, usually does not know any detector's weights, cannot
-ship a visibly distorted image, and, a point almost no study measures, cannot
+ship a visibly distorted image, and, a point almost no study measures — Mavali et al.'s
+social-media chain is the nearest exception — cannot
 control what platforms do to the image on the way in. Every major distribution channel
 recompresses uploads as JPEG.
 
@@ -60,8 +60,9 @@ them with 120 real photographs, held out 40 per class for evaluation, and attack
 stages of increasing realism. The paper is organized as a series of claims, each with
 the experiment that tests it:
 
-1. **Detection quality is a lottery before any attack** (Section 4). Several well-cited
-   detectors already call diffusion images real with no adversary involved. Evasion
+1. **Detection quality is a lottery before any attack** (Section 4). Remarkably, several well-cited
+   detectors already call diffusion images real with no adversary involved — one public
+   model in our census passes 68% of untouched fakes. Evasion
    numbers that ignore this baseline are inflated, so we correct for it everywhere.
 2. **One perturbation can defeat the whole public detector ecosystem** (Section 5).
    Evasion is gated
@@ -73,7 +74,7 @@ the experiment that tests it:
 4. **The defeat does not survive the wire** (Section 7). One round of JPEG at
    platform quality restores the strongest detectors completely, and measuring *why*
    overturns the obvious explanation: the perturbation mostly survives in pixel space
-   while its effect dies — an alignment collapse, not an erasure (Section 7.4).
+   while its effect dies — alignment collapses; nothing is erased (Section 7.4).
 5. **Compression cuts both ways** (Section 7.2). It restores augmentation-trained
    detectors and simultaneously attacks pixel-forensic ones. The same transformation is
    the defender's friend and the defender's enemy, depending entirely on what the
@@ -134,12 +135,12 @@ Budgets and metrics. Perceptual cost is measured three ways, LPIPS, SSIM, and PS
 because any single perceptual metric an attacker can optimize is a metric they can game.
 Evasion rate is the fraction of synthetic images scored below the detector's decision
 threshold. Because several deployed detectors already misclassify uncompressed fakes, we
-report clean baselines beside every evasion number; differences, not raw rates, are the
-evidence. All rates are on n=40 held-out images per class. Uncertainty is reported two
+report clean baselines beside every evasion number; the evidence lives in the
+differences, since raw rates lie. All rates are on n=40 held-out images per class. Uncertainty is reported two
 ways: Wilson score intervals for individual proportions, and exact McNemar tests on
 discordant image pairs for comparisons between attack conditions measured on the same
 images. Where a condition yields zero successes in 40 trials we report the upper
-confidence bound (~0.09) rather than claiming a true rate of zero. We do not correct
+confidence bound (~0.09) in place of a claimed true zero. We do not correct
 for multiple comparisons across the zoo; individual comparisons are reported with
 their denominators so the reader can judge.
 
@@ -174,9 +175,8 @@ indices 80-119, scored at 256px. Fidelity caveats we measured and disclose rathe
 than hide: public models are scored in fp16 when in-pool (deployment is fp32 — this
 is the likeliest source of small rerun variance in fp-sensitive scores); all
 images are resized to 256px regardless of detector-native input size; label
-resolution on multi-class public models is heuristic (a per-model manual check, not
-a validated mapping), which is why one public model's AUROC of exactly 0.00 is
-reported as a wrapper artifact rather than detector evidence; and every detector is
+resolution on multi-class public models is heuristic (a per-model manual check that never became a validated mapping), which is why one public model's AUROC of exactly 0.00 is
+reported as a wrapper artifact and excluded from detector evidence; and every detector is
 thresholded at 0.5, including 3-class models whose fake-class mass is summed — we
 report score distributions wherever a claim depends on more than the binary.
  Table 1 gives the census with clean baselines;
@@ -307,10 +307,10 @@ causal as an ablation gets short of a formal impossibility proof.
 
 ### 5.2 The cost of universality
 
-Universal coverage at fixed budget costs mean LPIPS 0.126 (VGG backbone, as are all
+At fixed budget, however, universal coverage costs mean LPIPS 0.126 (VGG backbone, as are all
 LPIPS figures in this paper unless marked otherwise), invisible at arm's length
 but findable in flat regions under close inspection, and easily found in noise residuals.
-For an attacker who needs the image to survive not just detection but inspection, this
+For an attacker who needs the image to survive inspection as well as detection, this
 is not good enough.
 
 ## 6 Making it invisible
@@ -321,7 +321,7 @@ lower floor than fixed-budget attacks find, and a simple controller reaches it.*
 ### 6.1 The controller
 
 Fixed-budget attacks saturate the budget on every pixel whether or not the image needs
-it. We made the budget adaptive: shrink when fooled, grow when not, keep the best
+it. So we made the budget adaptive: shrink when fooled, grow when not, keep the best
 evading-and-smallest perturbation. This is the fast-minimum-norm idea of Pintor et al. [8]
 ported to detector evasion, with one modification that mattered: aggressive shrinkage
 past the point of mere evasion, continuing while the ensemble stays fooled.
@@ -347,8 +347,7 @@ normalization keeps any single surrogate from dominating the sum. Two implementa
 disclosures a careful reader deserves. Because every term is normalized after
 weighting, the scalar term weights are mathematically inert except as on/off
 switches — every surrogate and the anchor each cast exactly one equal vote; the
-anchor ablation we report is therefore a presence/absence test, not a dose
-response. And the shrink/grow update is deliberately asymmetric (a shrink-then-grow
+anchor ablation we report is therefore a presence/absence test; dose-response is beyond what it can measure. And the shrink/grow update is deliberately asymmetric (a shrink-then-grow
 cycle nets a 1.4% budget decrease), biasing the search toward imperceptibility at
 the price of possible oscillation; we did not log per-iteration budget trajectories,
 which limits what we can say about convergence per image.
@@ -361,7 +360,7 @@ codec-aware, and controller variants at several budgets and step counts), the fr
 moved from LPIPS
 0.154 (fixed ε=8/255) to **0.031** at undiminished pool coverage (Figure 4). The
 mechanism is visible in the distribution: most images evade at worst-case budgets of
-2–3/255, and the heavy tail is a few hard images, not a uniform cost. Independent
+2–3/255, and the heavy tail comes from a few hard images — the cost is anything but uniform. Independent
 perceptual metrics confirm the attack is not gaming LPIPS: SSIM mean 0.986 (min 0.93),
 PSNR mean 40 dB, worst-case single-pixel change 13/255 on the hardest image, 2–4/255
 typical (Figure 5).
@@ -380,9 +379,9 @@ measurable cost: against the held-out same-architecture detector, minimal-margin
 transfer at 0.40 (95% CI 0.26-0.55) while a deeper-margin fixed-budget variant
 reaches 0.78 (0.62-0.88). Read honestly, the comparison is confounded — the two arms
 are different attack algorithms (adaptive-budget champion versus fixed-budget
-universal), not a swept scalar, so what we can claim is association, not the clean
-dose-response a controlled margin sweep would give; we flag this rather than
-overstate it. Still, the direction is consistent with intuition: imperceptibility
+universal), so no swept scalar separates them. What we can claim is association; the
+clean dose-response needs a controlled margin sweep we did not run, and we would
+rather flag that than overstate it. Still, the direction is consistent with intuition: imperceptibility
 and transfer pull against each other, and the tension previews the pick-two
 structure Section 7 makes unavoidable.
 
@@ -394,7 +393,7 @@ is not free at these budgets: the quantization step that writes a PNG can itself
 shift a pixel by nearly a level — a large fraction of a 2–4 level perturbation.
 Our evaluation pipeline originally scored continuous tensors while saving PNGs; the
 discrepancy surfaces directly in the JPEG study, where the uncompressed (q100,
-PNG-loaded) column measures worst-case evasion of 0.78 rather than ~1.0. The honest
+PNG-loaded) column measures worst-case evasion of 0.78 where the continuous figure suggested ~1.0. The honest
 statement of the result is therefore staged: the attack is universal in continuous
 space, worst-case 0.78 as a shippable lossless file, and dead under one round of
 compression. A quantization-aware attack could recover part of the serialization
@@ -408,7 +407,7 @@ No. At the attack's typical magnitude (3/255) uniform random perturbation never
 evades any detector beyond that detector's own clean baseline: in-distribution
 ResNets stay at 0.00, NPR at 0.10 against a clean baseline of 0.22, and the ViT
 model's evasion actually *drops* under noise (0.48 against a clean baseline of
-0.68 — noise pushes it toward fake, not real). The attack is not "a little noise";
+0.68 — noise pushes it the wrong way, toward fake). The attack is not "a little noise";
 it is a directed object. At 12/255, though, random noise does evade NPR at 0.78 —
 enough energy destroys the pixel-correlation fingerprint regardless of aim, which
 is the same fragility the compression result exposes, reached by a blunter
@@ -438,19 +437,19 @@ The obvious explanation — the codec deletes a high-frequency perturbation — 
 to be wrong, and measuring why it is wrong is more interesting than the wall itself.
 Section 7.4 gives the numbers.
 
-We tried to train through the wall with a differentiable JPEG approximation in the
+So we tried to train through the wall with a differentiable JPEG approximation in the
 attack loop. An implementation honesty note is required here, because it changes
 what the rows below are evidence of: our attack evaluates the detector gradient at
 the compressed view but does not backpropagate through the codec chain — in
-compression-attack terms it is identity-BPDA with multi-quality views, not true
-straight-through-estimator training. The codec is additionally simplified (no
+compression-attack terms this is identity-BPDA with multi-quality views — true
+straight-through-estimator training never enters the loop. The codec is additionally simplified (no
 chroma subsampling, no integer quantization tables). The published rows therefore
 understate what a correctly adapted attacker could achieve: they are evidence that
-robustness is expensive under a *weak* adaptive attack, not a measured floor on the
+robustness is expensive under a *weak* adaptive attack; they price no floor on the
 cost of survival under the strongest one. We therefore ran the check the claim
 requires: the same attack, same budget and steps, differing only in whether gradients
 chain through the codec STE or treat it as identity. The honest bake-off strengthens
-the frontier rather than softening it. Identity-BPDA places no image past all eight
+the frontier; nothing about it softens. Identity-BPDA places no image past all eight
 detectors at any quality (joint coverage 0.00 everywhere, n=12). True STE chaining
 does barely better — 1/12 images even *uncompressed*, and zero under compression —
 because codec-aware optimization spends its gradient satisfying JPEG views it cannot
@@ -482,12 +481,12 @@ on continuous tensors — 8-bit serialization alone degrades the champion row to
 worst-case (Section 6.4). The JPEG-aware rows use identity-BPDA through a simplified
 codec (Section 7.1) and understate the strongest adaptive attacker.*
 
-This measurement belongs beside prior work, not above it: Diao et al. [6]
+This measurement belongs alongside prior work; it supersedes none of it: Diao et al. [6]
 evaluate evasion under JPEG qualities 30–100 and propose a frequency-domain attack;
 Mavali et al. [5] test social-media-style degradation chains; ForgeryEraser [21]
 reports robustness at qualities 50–100. What those studies do not isolate — and what
 our data adds — is the *shape* of the survival curve (the wall begins between q100
-and q95, not gradually), the asymmetric effect on detector families (compression is
+and q95 — abruptly, with no gradual slope), the asymmetric effect on detector families (compression is
 simultaneously the defense and the attack, Section 7.2), and the decomposition of
 post-compression failure into perturbation erosion versus detector-input shift
 (Section 7.4). The phenomenon is known; the mechanism, as we show next, is not what
@@ -558,14 +557,14 @@ scrambled. If the wall were erasure, detection should not recover; it does, almo
 completely. (Analysis: poc/mech_estimand.py, measured on the shipped 8-bit
 champion artifacts, n=40.)
 
-Third, the margins were not thin — mostly. Attacked fake-probabilities at q100 sit at
+Third, the margins were not thin — mostly. In fact, attacked fake-probabilities at q100 sit at
 0.03–0.05 on two of the three augmentation-trained detectors, though 0.31 on the
 adversarially trained one, whose decision the champion satisfies less deeply. One q95
 round pulls all three back to 0.74–0.83, within 0.13–0.19 of the scores of clean
 compressed fakes (0.92–0.96): most of the attack's margin gain is annihilated by a
 single compression round, and what little remains is gone by q90.
 
-The mechanism that fits all three facts is alignment, not energy. Adversarial
+The mechanism that fits all three facts is alignment; energy explains none of them. Adversarial
 effect lives in the precise direction of the perturbation in the detector's feature
 space. Compression noise is small but incoherent; it disturbs the image along
 directions that dominate the small directed component, and the detector — itself
@@ -582,7 +581,7 @@ surviving bands (our low-frequency variant confirms: better survival, but still 
 entry against augmentation-trained detectors). And optimization through the codec
 targets the right object — the direction that survives the noise — though our
 identity-BPDA implementation (Section 7.1) means Table 2 prices a weak version of
-that attack, not a floor on the strongest one; even so, the directions that survive
+that attack; the strongest one may well cost less; even so, the directions that survive
 appear inherently perceptually expensive.
 
 
@@ -604,8 +603,8 @@ All attacks are twenty-step PGD at ε=8/255, evaluated on the same forty held-ou
 images; PNG serialization of these budgets is lossless in practice (continuous and
 quantized evasion identical to three decimals).
 
-The white-box control behaves as it must: attacking the target's own weights evades
-1.00. The interesting rows are the surrogates:
+The white-box control behaves as it must — attacking the target's own weights evades
+1.00 — and note that nothing else in the table comes free. The interesting rows are the surrogates:
 
 | surrogate | shared with target | transfer evasion |
 |---|---|---|
@@ -620,7 +619,7 @@ One implementation confound remains in these cells: the variant training pipelin
 omits the random noise injection the target's pipeline applies on top of JPEG and
 blur, so the disjoint conditions differ slightly in augmentation recipe as well as
 in data. And each cell is one trained network — training-seed variance is unmodeled,
-which is why we push inference to the paired tests below rather than the point values.
+which is why the paired tests below carry the inference and the point values only illustrate.
 
 *Table 3 and Figure 7. Decomposing the transfer wall. All rows are ResNet-50-lineage
 networks except the last; the second-from-bottom row is itself a ResNet-50 variant
@@ -646,8 +645,8 @@ significance in the broken-pipeline version — is now clearly separable
 generator sharing; the residual 0.45 is what same-task surrogates inherit — though we
 flag a residual confound honestly: every surrogate here was trained on the same real
 photographs as the target, because they were trained by us. In a binary real-versus-fake
-task the real side is half the decision boundary, so part of that 0.45 may be
-real-corpus overlap rather than task alone. Separating the two needs disjoint real
+task the real side is half the decision boundary, so task alone may not explain that 0.45 —
+real-corpus overlap is entangled in it. Separating the two needs disjoint real
 corpora, which we did not build.
 
 This decomposition sits inside a larger landscape mapped by Mamede et al. [26],
@@ -662,7 +661,7 @@ in-distribution ResNets. The backbone-only row is therefore uncontaminated
 evidence: shared ResNet lineage carries no usable signal. The two designs agree
 where they overlap.
 
-For deployers the conclusion sharpens. What secrecy must protect is not the
+For deployers, then, the conclusion sharpens. What secrecy must protect is not the
 architecture — that is worthless on its own — but the training recipe: the task
 definition, the augmentation envelope, and above all the training corpus. A detector
 whose architecture is public but whose training distribution is private keeps most
@@ -677,7 +676,7 @@ The detectors that matter do not read images semantically; they read the statist
 how pixels were produced. Real cameras imprint photon shot noise, the fixed pattern of
 per-pixel gain differences known as PRNU, the period-two correlation structure left by
 demosaicing the Bayer color filter array, and row noise from the readout electronics.
-Generators leave none of this, or the wrong kind. This suggests parameterizing the
+Generators leave none of this, or the wrong kind. That suggests parameterizing the
 adversarial perturbation in the camera's own basis, and two properties make that basis
 attractive where pixel space fails. It is cheap perceptually, because camera noise is
 what human vision expects to see in a photograph. And its components are the ones JPEG
@@ -687,7 +686,7 @@ high-frequency noise does not.
 The premise is plausible — NPR's published mechanism reads exactly the periodic
 correlations a Bayer field imprints — and in an informal probe, injecting a synthetic
 demosaicing-correlation field moved NPR's fake-probability substantially; we report
-this as motivation, not measurement, since the probe was not archived. The detector is reading the CFA. Optimizing the adversarial objective over the
+this as motivation — as measurement it does not qualify, since the probe was not archived. The detector is reading the CFA. Optimizing the adversarial objective over the
 weights of physically correct noise components (linear-light shot noise, a fresh smooth
 multiplicative gain field, Bayer-mosaiced and bilinearly demosaiced noise, color-matrix
 cross-channel covariance, row noise) — and here we must report a result against our
@@ -709,27 +708,27 @@ worth at this coverage level, is mean LPIPS-Alex 0.006 — the same value the
 pixel-space champion measures on that backbone, so the physics attack is in no
 sense cheaper either.
 The one number that runs *higher* than the pixel-space attack is the raw worst-pixel
-change (6.5 versus 3.8 of 255) — camera noise is spread evenly where vision tolerates
-it, rather than concentrated where a norm ball forces it.
+change (6.5 versus 3.8 of 255) — camera noise spreads evenly where vision tolerates
+it; a norm ball would concentrate it where vision does not.
 
 And then we measured it under compression, expecting the physics to pay off. It did
-not. After one JPEG round at quality 85 the augmentation-trained detectors recover
-completely (evasion 0.95 to 0.00); the weak ones stay fooled as usual, which is the
-compression confound of Section 7.3 rather than survival. The reason is instructive:
+not. Note that after one JPEG round at quality 85 the augmentation-trained detectors recover
+completely (evasion 0.95 to 0.00); the weak ones stay fooled as usual — the
+compression confound of Section 7.3, easily misread as survival. The reason is instructive:
 the basis contains JPEG-surviving components, but the objective does not reward using
 them, and the optimizer finds the cheapest solution inside the basis just as surely
 as it does outside it. Physics-compatible is not the same as physics-exploiting.
-Getting survival out of this basis will require optimizing through the codec, which
-is exactly the expensive direction Section 7 showed does not pay at invisible budgets.
+Getting survival out of this basis will require optimizing through the codec — and
+that, recall, is the expensive direction Section 7 showed does not pay at invisible budgets.
 
 Two honest caveats remain. The basis implementation is itself only a first
 approximation of a camera pipeline — the demosaicing is a simplified four-plane
-upsample rather than a true mosaic-and-interpolate, the injection happens in
-gamma space rather than linear light, and the field we label PRNU is a smooth
-low-resolution gain-shading pattern rather than true per-pixel PRNU, which is
+upsample, no true mosaic-and-interpolate; the injection happens in
+gamma space, outside linear light; and the field we label PRNU is a smooth
+low-resolution gain-shading pattern, a long way from true per-pixel PRNU, which is
 white and non-smooth by definition; a PRNU-forensic reader would not be fooled
 by it. The negative result is therefore a lower bound on what a faithful
-implementation might achieve, not a measurement of the idea's ceiling. And there is a trap we fell into and escaped in the other direction:
+implementation might achieve; the idea's ceiling is a different question entirely. And there is a trap we fell into and escaped in the other direction:
 the gain field must be synthesized fresh per image. Reusing a pattern estimated
 from a real donor camera creates a forensic link back to that camera, trading one
 fingerprint for a worse one.
@@ -737,8 +736,8 @@ fingerprint for a worse one.
 To our knowledge this parameterization, adversarial optimization constrained to a
 camera-physics noise basis, has no published precedent in detector evasion. The closest
 works are ISPCloak, which injects fixed ISP-pipeline noise without optimization [22],
-and SpoC, which learns camera traces for fingerprint spoofing rather than AI-detector
-evasion [19]. Whether the steering gap can be closed is the open
+and SpoC, which learns camera traces for fingerprint spoofing; AI-detector
+evasion is the twist we put on the same idea [19]. Whether the steering gap can be closed is the open
 question we find most consequential, for both sides.
 
 ## 10 What defenders should take away
@@ -760,11 +759,11 @@ question we find most consequential, for both sides.
    trained detector falls to a twenty-step white-box attack at 0.95 — statistically
    indistinguishable from the undefended 1.00 at n=40, both catastrophic. Three
    qualifications keep us honest. The defense was single-step FGSM training at a
-   nominal 8/255 in normalized coordinates, only ≈4/255 in pixel space, not the
+   nominal 8/255 in normalized coordinates, only ≈4/255 in pixel space — far from the
    multi-step PGD training the literature prescribes. Its clean false-positive rate
    on real images is 20%, so it is not deployment-grade even unperturbed. And the
-   black-box resistance we observed is weak evidence of gradient masking rather than
-   robustness: our query-based attack averaged finite differences across the batch
+   black-box resistance we observed is weak evidence of gradient masking; robustness is the less
+   likely reading: our query-based attack averaged finite differences across the batch
    with a probe radius larger than the attack budget, a known-bad configuration.
    The correct claim is narrow: this cheap defense did not survive a white-box
    attacker, and the standard adaptive-evaluation battery (multi-restart APGD,
@@ -792,8 +791,8 @@ geometry under compression, the compression-versus-detector asymmetry, the perce
 floor of cross-detector evasion, or the training-recipe decomposition of the transfer
 wall — the four things this paper is about.
 The purification family, diffusion resynthesis to wash out fingerprints, is evaluated
-in passing here: it swaps one generator's fingerprint for another's rather than
-restoring camera statistics, so detectors trained against the general not-a-camera
+in passing here: it swaps one generator's fingerprint for another's;
+camera statistics never get restored, so detectors trained against the general not-a-camera
 boundary ignore it at every resynthesis depth we tried.
 
 **Imperceptible adversarial examples.** Our controller descends from Pintor et al.'s
@@ -839,11 +838,11 @@ on the selection concern: after all hyperparameters were frozen, we applied the
 champion configuration to forty freshly generated images with disjoint prompts it had
 never been tuned on, and it evaded every pool detector at 1.00 with undiminished
 perceptual quality. Overfitting to the evaluation pool does not explain the result,
-though it may inflate the fine print. Three further limitations concern attack and
-defense strength rather than data. Our compression-adaptive attack is identity-BPDA
+though it may inflate the fine print. Three further limitations concern the attack and
+defense side, the data caveats behind us. Our compression-adaptive attack is identity-BPDA
 through a simplified codec (no chroma subsampling, no integer quantization tables),
-so the measured cost of survival is a weak-attacker bound, not a floor on the
-strongest one — the true frontier may sit lower than Table 2. Our adversarially
+so the measured cost of survival is a weak-attacker bound; the
+floor under the strongest attacker, and the true frontier with it, may sit lower than Table 2. Our adversarially
 trained defense is the cheap kind (single-step FGSM at effectively 4/255, 20% clean
 false-positive rate), and the standard adaptive-evaluation battery — multi-restart
 APGD, minimum-norm cost curves, a competently implemented score-based black-box
@@ -876,7 +875,7 @@ is precisely why the measurement is overdue: the capability exists whether or no
 is measured, and defenders cannot build against an unmeasured attacker. We evaluated
 only open-weight and self-trained detectors, never deployed services. We release the
 benchmark and attack code so detector designers can measure themselves against the
-realistic attacker rather than the convenient one. The most dangerous finding, that
+realistic attacker, who is never the convenient one. The most dangerous finding, that
 family coverage suffices to break the public ecosystem invisibly, is also the most
 actionable: it says exactly where deployment practice must change, and the change
 (compression-aware training, calibrated scores, architecture diversity) is cheap
@@ -915,7 +914,7 @@ directions. This single figure contains the paper's central tension.
 **Figure 7** (`figures/fig_surrogate.png`). Transfer evasion to the in-distribution
 detector from three same-architecture surrogates differing only in training data:
 shared images, disjoint prompts, and a different generator. The heterogeneous-family
-floor (0.05) is the dashed reference. The wall is the training recipe, not the backbone: the NPR control row (backbone shared, task different) sits at zero.
+floor (0.05) is the dashed reference. The wall sits in the training recipe, nowhere near the backbone: the NPR control row (backbone shared, task different) sits at zero.
 
 **Figure 8** (`figures/fig_basis.png`). The camera-noise basis components, amplified
 for visibility: Bayer-demosaiced noise with its period-2 structure, cross-channel

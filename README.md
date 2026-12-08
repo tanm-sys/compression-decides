@@ -17,9 +17,9 @@
 
 ---
 
-Every AI-generated-image detector we tested — including the best public models on
-Hugging Face and the strongest defense we could train — falls to a per-image
-perturbation that moves a typical pixel by **three intensity levels out of 255**.
+We tested every AI-generated-image detector we could get running — the best public
+models on Hugging Face, the strongest defense we could train — and every one of
+them falls to a per-image perturbation that moves a typical pixel by **three intensity levels out of 255**.
 Invisible. Then we did what no evasion paper we know of does: we recompressed the
 attacked images once, the way every social platform does to every uploaded image,
 and measured again.
@@ -61,24 +61,24 @@ that does exist:
 generate → perturb → upload → platform recompression → detector verdict
 ```
 
-and the answer reorganizes everything. Attackers and defenders are mostly fighting
-over the wrong variable. The two variables that decide real outcomes are operational:
+and the answer rearranges most of the furniture. Attackers and defenders turn out
+to be fighting over the wrong variable. The two variables that decide real outcomes are operational:
 what the attacker knows about the training recipe, and what the platform does to
 the image on the way in.
 
 ## What we found, honestly stated
 
 1. **Public detection is white-box detection.** Downloadable weights are surrogate
-   weights. Covering the public architecture families is sufficient to cover the
-   public ecosystem — and the one public detector whose family we could not cover
-   (a SigLIP2 model) is the one that survived.
+   weights. Cover the public architecture families and you've covered the public
+   ecosystem. The one public detector whose family we couldn't cover — a SigLIP2
+   model — is the one that survived. Draw your own conclusions.
 2. **Imperceptibility is cheap.** An adaptive per-image budget controller finds
-   evasion at median 3/255 — a result that holds up on independent metrics
-   (SSIM 0.99, PSNR 40 dB) and on never-tuned disjoint images.
+   evasion at median 3/255, and it isn't a LPIPS trick — independent metrics agree
+   (SSIM 0.99, PSNR 40 dB), and so do never-tuned disjoint images.
 3. **Survival is the hard vertex.** No configuration we built — codec-aware training,
    low-frequency restriction, physics-basis parameterization — reaches invisible +
-   universal + surviving. Whether that corner exists is the field's open question;
-   our negative result is a weak-attacker bound, not a theorem, and we say so.
+   universal + surviving. Whether that corner exists at all is the field's open
+   question. Ours is a weak-attacker negative, not a theorem — we say so ourselves.
 4. **Compression is double-edged.** Excess-evasion decomposition shows NPR's apparent
    post-compression survival is entirely compression's own collateral damage — the
    attack is counterproductive once quantization noise dominates.
@@ -94,9 +94,9 @@ invalidated our transfer table, a hidden free pixel channel masquerading as a
 physics basis, mathematically inert loss weights, a never-measured joint-coverage
 headline, mixed LPIPS units in the key comparison, and more. Every finding was
 verified and either fixed or disclosed. **[The full review log is published](docs/REVIEW_LOG.md)**
-because we believe adversarial self-review should be standard practice in security
-measurement, and because several flaws generalize to how this literature evaluates
-itself.
+because adversarial self-review should be standard practice in security
+measurement, honestly — and because several of the flaws generalize to how this
+literature evaluates itself.
 
 ## Quickstart
 
