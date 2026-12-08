@@ -4,7 +4,7 @@
 
 ## Imperceptible, universal, or surviving: pick two
 
-**Measuring what actually gates adversarial evasion of AI-generated-image detectors**
+**we broke 8/8 ai-generated-image detectors with noise you can't see. then one jpeg round killed the whole attack — turns out the codec is the real detector. this repo measures why.**
 
 [📄 Read the paper](paper/paper.md) ([PDF](paper/paper.pdf)) · [📊 Results index](docs/RESULTS.md) · [🔬 Reproduce](docs/REPRODUCE.md) · [🧪 Review log](docs/REVIEW_LOG.md) · [⚠️ Limitations](docs/LIMITATIONS.md)
 
