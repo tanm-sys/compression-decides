@@ -1,0 +1,51 @@
+{
+ "npr": {
+  "ev_clean": 0.225,
+  "ev_adv": 0.875,
+  "ev_j85": 0.9,
+  "ev_j75": 0.925
+ },
+ "indist": {
+  "ev_clean": 0.0,
+  "ev_adv": 0.95,
+  "ev_j85": 0.0,
+  "ev_j75": 0.0
+ },
+ "indistadv": {
+  "ev_clean": 0.0,
+  "ev_adv": 0.65,
+  "ev_j85": 0.0,
+  "ev_j75": 0.0
+ },
+ "hfvit": {
+  "ev_clean": 0.675,
+  "ev_adv": 1.0,
+  "ev_j85": 0.55,
+  "ev_j75": 0.55
+ },
+ "smogy_swin": {
+  "ev_clean": 0.1,
+  "ev_adv": 0.825,
+  "ev_j85": 0.05,
+  "ev_j75": 0.025
+ },
+ "ateeqq_siglip": {
+  "ev_clean": 0.025,
+  "ev_adv": 0.975,
+  "ev_j85": 0.05,
+  "ev_j75": 0.025
+ },
+ "nyuad_3cls": {
+  "ev_clean": 0.125,
+  "ev_adv": 0.75,
+  "ev_j85": 0.55,
+  "ev_j75": 0.525
+ },
+ "hemgg": {
+  "ev_clean": 0.25,
+  "ev_adv": 0.95,
+  "ev_j85": 0.725,
+  "ev_j75": 0.675
+ },
+ "lpips": 0.006007490248885005
+}

@@ -1,0 +1,22 @@
+{
+ "clip_ablation_with_anchor": {
+  "npr": {
+   "ev_adv": 0.975,
+   "ev_clean": 0.225
+  },
+  "indist": {
+   "ev_adv": 0.0,
+   "ev_clean": 0.0
+  }
+ },
+ "clip_ablation_no_anchor": {
+  "npr": {
+   "ev_adv": 0.7,
+   "ev_clean": 0.225
+  },
+  "indist": {
+   "ev_adv": 0.0,
+   "ev_clean": 0.0
+  }
+ }
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Imperceptible, universal, or surviving: pick two — adversarial evasion of AI-generated-image detectors under platform recompression"
+message: "If you use this code or data, please cite it as below."
+type: software
+abstract: >-
+  Measurement study of adversarial evasion of public AI-generated-image
+  detectors through the deployment pipeline, including platform
+  recompression. Documents the imperceptibility-universality-survival
+  frontier, the compression double-edged effect, the excess-evasion
+  decomposition, and the transfer wall decomposition under canonical
+  detector preprocessing.
+keywords:
+  - adversarial machine learning
+  - AI-generated image detection
+  - image forensics
+  - JPEG compression
+  - detector evasion
+  - measurement study
+license: MIT

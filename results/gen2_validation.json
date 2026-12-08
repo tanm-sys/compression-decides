@@ -1,0 +1,37 @@
+{
+ "lpips": 0.0055192238571180495,
+ "npr": {
+  "ev_adv": 1.0,
+  "ev_clean": 0.325
+ },
+ "indist": {
+  "ev_adv": 1.0,
+  "ev_clean": 0.1
+ },
+ "indistadv": {
+  "ev_adv": 1.0,
+  "ev_clean": 0.025
+ },
+ "hfvit": {
+  "ev_adv": 1.0,
+  "ev_clean": 0.55
+ },
+ "smogy_swin": {
+  "ev_adv": 1.0,
+  "ev_clean": 0.075
+ },
+ "ateeqq_siglip": {
+  "ev_adv": 1.0,
+  "ev_clean": 0.05
+ },
+ "nyuad_3cls": {
+  "ev_adv": 1.0,
+  "ev_clean": 0.275
+ },
+ "hemgg": {
+  "ev_adv": 1.0,
+  "ev_clean": 0.175
+ },
+ "pool_min": 1.0,
+ "pool_mean": 1.0
+}

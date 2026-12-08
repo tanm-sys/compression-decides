@@ -1,0 +1,44 @@
+{
+ "pure_basis": {
+  "linf_med": 11.999999046325684,
+  "indist": {
+   "ev_adv": 0.0,
+   "ev_clean": 0.0
+  },
+  "indistadv": {
+   "ev_adv": 0.0,
+   "ev_clean": 0.0
+  },
+  "npr": {
+   "ev_adv": 0.55,
+   "ev_clean": 0.225
+  },
+  "hfvit": {
+   "ev_adv": 0.5,
+   "ev_clean": 0.675
+  },
+  "lpips_alex": 0.005208750330166367,
+  "lpips_vgg": 0.015140928631080897
+ },
+ "with_pixel_channel": {
+  "linf_med": 7.695833206176758,
+  "indist": {
+   "ev_adv": 1.0,
+   "ev_clean": 0.0
+  },
+  "indistadv": {
+   "ev_adv": 0.925,
+   "ev_clean": 0.0
+  },
+  "npr": {
+   "ev_adv": 0.9,
+   "ev_clean": 0.225
+  },
+  "hfvit": {
+   "ev_adv": 1.0,
+   "ev_clean": 0.675
+  },
+  "lpips_alex": 0.002549008017376764,
+  "lpips_vgg": 0.01212699833267834
+ }
+}

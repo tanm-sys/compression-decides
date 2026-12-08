@@ -1,0 +1,17 @@
+{
+ "indist2_vs_indist3a": {
+  "n10": 9,
+  "n01": 1,
+  "p_exact": 0.02148
+ },
+ "indist2_vs_indist3b": {
+  "n10": 18,
+  "n01": 0,
+  "p_exact": 1e-05
+ },
+ "indist3a_vs_indist3b": {
+  "n10": 10,
+  "n01": 0,
+  "p_exact": 0.00195
+ }
+}
