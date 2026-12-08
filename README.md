@@ -148,7 +148,7 @@ attacks. See the paper's ethics section for the full argument.
   year={2026},
   note={Measurement study of adversarial evasion of AI-generated-image
         detectors under platform recompression},
-  url={https://github.com/tanmaypatil2788-ship-it/compression-decides}
+  url={https://github.com/tanm-sys/compression-decides}
 }
 ```
 
