@@ -7,7 +7,7 @@ work, read it first.
 
 - **One generator family at one resolution** for the main corpus (SD-Turbo,
   512² source resized to 256). A second-generator validation set exists
-  (SD-1.5, n=76 — a truncated file cost us four images), but the main
+  (SD-1.5, n=76, a truncated file cost me four images), but the main
   numbers are single-generator.
 - **Real photographs are picsum JPEGs of unknown compression history.**
   Fakes are PNGs. Every clean-versus-attacked comparison carries this
@@ -37,13 +37,13 @@ work, read it first.
   effectively 4/255, 20% clean false-positive rate. It demonstrates that a
   careless defense fails, nothing more. The standard battery (multi-restart
   APGD, CW-L2 cost curves, Square Attack) has not been run.
-- We did not attack any commercial API. Everything here is public weights
+- I did not attack any commercial API. Everything here is public weights
   on consumer hardware.
 
 ## Interpretation
 
-- The "pick two" frontier is an empirical observation over the attacks we
-  built, not an impossibility theorem. We tried hard and disclose how hard;
+- The "pick two" frontier is an empirical observation over the attacks I
+  built, not an impossibility theorem. I tried hard and disclose how hard;
   a stronger attacker may shift the frontier.
 - Joint coverage (all eight detectors simultaneously) on the shipped
   artifact is 0.70, not the marginal 0.95–1.00 per detector. "Universal"
@@ -53,4 +53,4 @@ work, read it first.
   the task-versus-data attribution is correspondingly uncertain.
 - No human perceptual study. "Invisible" means LPIPS-VGG 0.03 / SSIM 0.99 /
   PSNR ~40 dB, which the perceptual literature treats as indistinguishable
-  in practice — not a measured JND.
+  in practice, not a measured JND.

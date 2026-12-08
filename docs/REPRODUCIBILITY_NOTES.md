@@ -2,7 +2,7 @@
 
 The artifacts in `results/` were produced against these exact Hugging Face
 revisions (snapshot commit hashes as cached 2026-12-06/07). HF model cards are
-mutable — weights can be updated in place — so reproducibility depends on
+mutable, weights can be updated in place, so reproducibility depends on
 pinning. Pass `revision="<hash>"` to the relevant loader or
 `huggingface_hub.snapshot_download(repo_id, revision=...)`.
 
@@ -18,6 +18,6 @@ pinning. Pass `revision="<hash>"` to the relevant loader or
 | prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2 | 4b0c6081b9c9d890cf0251d7a5e736adc10f2d49 |
 
 Torchvision backbones: ResNet-50 `IMAGENET1K_V2`. NPR, CNNDetection and
-UniversalFakeDetect weights are distributed by their own repos — see
+UniversalFakeDetect weights are distributed by their own repos, see
 docs/DATA.md. Generation models: sd-turbo and stable-diffusion-v1-5 as
 distributed by diffusers at the same date.

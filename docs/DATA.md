@@ -30,16 +30,16 @@ Then fetch each project's released weights per its own README
 `fc_weights.pth`). The Hugging Face public models download automatically on
 first use (~6 GB total). Pinning: the artifacts in `results/` were produced
 against the model revisions live on 2026-12-06/07; HF cards are mutable, so
-verify before trusting a reproduction — this is a known hazard we disclose
+verify before trusting a reproduction. This is a known hazard I disclose
 in the paper.
 
 ## 3. Image corpora (`data/`)
 
-- `data/ai/` — regenerate with `experiments/gen_disjoint.py` (SD-Turbo; the
+- `data/ai/`. Regenerate with `experiments/gen_disjoint.py` (SD-Turbo; the
   script contains the prompt list and seeds, disjoint per split).
-- `data/real/` — 120 JPEGs from picsum.photos, e.g.:
+- `data/real/`. 120 JPEGs from picsum.photos, e.g.:
   `for i in $(seq 0 119); do curl -sL "https://picsum.photos/seed/$i/512/512" -o data/real/r_$i.jpg; done`
-  These are of unknown compression history — a disclosed confound
+  These are of unknown compression history, a disclosed confound
   (docs/LIMITATIONS.md). A provenance-controlled corpus is welcome as a
   contribution.
 

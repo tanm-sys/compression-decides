@@ -1,7 +1,7 @@
 # Index of results
 
 Every quantitative claim in the paper, its artifact, and the script that
-regenerates it. If a number you need is not here, it is not a result — treat
+regenerates it. If a number you need is not here, it is not a result, treat
 it as commentary.
 
 ## Coverage and imperceptibility

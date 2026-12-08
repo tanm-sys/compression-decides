@@ -6,10 +6,10 @@ that regenerates it. This page is the map.
 ## Environment
 
 - Python 3.12, PyTorch 2.5.1 (CUDA build), one consumer GPU with 4 GB VRAM is
-  sufficient — that is what the entire study ran on.
+  sufficient. That is what the entire study ran on.
 - `pip install torch torchvision numpy pillow lpips transformers open-clip-torch scipy`
 - Public detectors download automatically from Hugging Face on first use
-  (pinned revisions are listed in `docs/REPRODUCIBILITY_NOTES.md` — verify
+  (pinned revisions are listed in `docs/REPRODUCIBILITY_NOTES.md`, verify
   before trusting numbers; HF model cards can change silently).
 - NPR requires the weights and code of
   [Tan et al.'s NPR-DeepfakeDetection](https://github.com/chuangchuangtan/NPR-DeepfakeDetection)
@@ -21,7 +21,7 @@ that regenerates it. This page is the map.
   prompts and seeds in `experiments/gen_disjoint.py`; `data/ai_gen2/` and
   `data/ai_sd15/` are the disjoint-prompt validation sets.
 - `data/real/`: 120 photographs from picsum.photos. These are JPEGs of unknown
-  compression history — a confound we disclose rather than hide; see
+  compression history, a confound I disclose rather than hide; see
   `docs/LIMITATIONS.md`.
 - Train/eval split: indices 0–79 train detectors, 80–119 evaluate attacks.
   No attack was tuned on the eval indices.
