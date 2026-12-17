@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="594" viewBox="0 0 1200 594" role="img" aria-labelledby="title desc">
+  <title id="title">One JPEG step, two effects</title>
+  <desc id="desc">Qualitative findings: the shared evasion effect weakened after recompression, but predictions also shifted on unmodified images.</desc>
+  <path fill="#F5F3ED" d="M0 0h1200v594H0z"/>
+  <path fill="none" stroke="#151515" stroke-width="2" d="M48 82h1104M48 218h1104M48 344h1104M48 470h1104M48 527h1104"/>
+  <path fill="none" stroke="#BCB6AA" stroke-width="2" d="M387 218v252M711 218v252"/>
+  <g font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" fill="#151515">
+    <g font-weight="700" font-size="23" letter-spacing="2.5">
+      <text x="48" y="56">COMPRESSION DECIDES</text>
+      <text x="1152" y="56" text-anchor="end">FIGURE / 01</text>
+    </g>
+    <text x="46" y="158" font-size="62" font-weight="700" letter-spacing="-3">One JPEG step, two effects.</text>
+    <text x="48" y="197" font-size="25">What changed in the reported detector comparison</text>
+    <g font-weight="700" font-size="21" letter-spacing="1.6">
+      <text x="48" y="256">IMAGE GROUP</text>
+      <text x="418" y="256">BEFORE JPEG</text>
+      <text x="742" y="256">AFTER JPEG</text>
+    </g>
+    <g font-size="30" font-weight="700">
+      <text x="48" y="308">Modified images</text>
+      <text x="48" y="417">Unmodified controls</text>
+    </g>
+    <g font-size="26">
+      <text x="418" y="308">Shared evasion</text>
+      <text x="418" y="417">Baseline predictions</text>
+      <text x="742" y="308" font-weight="700" fill="#B32619">Shared effect weakened</text>
+      <text x="742" y="417" font-weight="700" fill="#B32619">Predictions could shift</text>
+    </g>
+    <g stroke="#B32619" stroke-width="3" fill="none">
+      <path d="M656 299h29m-8-8 8 8-8 8m-21 100h29m-8-8 8 8-8 8"/>
+    </g>
+    <text x="48" y="506" font-size="24" font-weight="700">A changed prediction after upload is not proof of an attack.</text>
+    <text x="48" y="565" font-size="20" letter-spacing="1.2">QUALITATIVE SUMMARY / NOT TO SCALE</text>
+  </g>
+</svg>
