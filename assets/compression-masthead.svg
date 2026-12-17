@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title">
+  <title id="title">Compression Decides. Image detector reliability after JPEG recompression.</title>
+  <path fill="#F5F3ED" d="M0 0h1200v400H0z"/>
+  <path fill="none" stroke="#151515" stroke-width="2" d="M48 79h1104M48 334h1104M865 79v255"/>
+  <g fill="#151515" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif">
+    <g font-size="22" font-weight="700" letter-spacing="3">
+      <text x="48" y="57">TANMAY PATIL / RESEARCH</text>
+      <text x="1152" y="57" text-anchor="end">STUDY / 01</text>
+    </g>
+    <g font-size="105" font-weight="700" letter-spacing="-5">
+      <text x="44" y="183">Compression</text>
+      <text x="44" y="280">Decides</text>
+    </g>
+    <g font-size="20" font-weight="700" letter-spacing="2">
+      <text x="48" y="370">IMAGE DETECTION / JPEG RECOMPRESSION</text>
+      <text x="1152" y="370" text-anchor="end">2026</text>
+    </g>
+  </g>
+  <g transform="translate(935 118)">
+    <path fill="none" stroke="#BFB9AE" stroke-width="2" d="M0 0h144v144H0zM0 36h144M0 72h144M0 108h144M36 0v144M72 0v144M108 0v144"/>
+    <path fill="#D43322" d="M0 0h72v72H0zM72 72h36v36H72zM108 108h36v36h-36z"/>
+  </g>
+</svg>
