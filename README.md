@@ -12,9 +12,9 @@ I tested eight AI-image detectors before and after JPEG recompression. In the re
 
 ### 01 / The finding
 
-![Original JPEG results graph: detector-level and joint evasion rates across the tested JPEG quality settings.](./paper/figures/fig_jpegsurvival.png)
+![Original JPEG results graph: detector-level and joint evasion rates across the tested JPEG quality settings.](./assets/jpeg-results-swiss.svg)
 
-*Figure 01. Original results graph from the study. The black line shows the joint rate across all eight detectors; the other lines show detector-level rates. These results apply to the tested images and processing pipeline.*
+*Figure 01. The original results, redrawn. The vermilion line shows the lowest rate across the eight detectors at each setting; the other lines show detector-level rates. These results apply to the tested images and processing pipeline.*
 
 | What I compared | What the study found |
 | :--- | :--- |
