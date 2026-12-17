@@ -12,9 +12,9 @@ I tested eight AI-image detectors before and after JPEG recompression. In the re
 
 ### 01 / The finding
 
-![Figure 01. JPEG weakened the shared evasion effect in the study, but also shifted predictions on unmodified controls.](./assets/jpeg-comparison.svg)
+![Original JPEG results graph: detector-level and joint evasion rates across the tested JPEG quality settings.](./paper/figures/fig_jpegsurvival.png)
 
-*Figure 01. Recompression changed both groups. The diagram summarizes the observed effects; it does not show rates or imply that JPEG makes detectors robust.*
+*Figure 01. Original results graph from the study. The black line shows the joint rate across all eight detectors; the other lines show detector-level rates. These results apply to the tested images and processing pipeline.*
 
 | What I compared | What the study found |
 | :--- | :--- |
